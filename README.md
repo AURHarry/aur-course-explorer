@@ -1,2 +1,2 @@
-# aur-course-explorer
-Automated AUR academic course directory – proof of concept
+# AUR Course Explorer (proof of concept)
+Public summer 2027 course data only. Enable Settings > Pages > Source > GitHub Actions, then run Update AUR course explorer manually from Actions. Scheduled refresh at 05:17 UTC daily. No credentials required. Failed builds do not deploy. The updater is year-specific. The existing local updater's historical decline check requires a prior JSON file; this workflow uses a fresh runner, so that comparison is not enabled. Review changes before production use.
