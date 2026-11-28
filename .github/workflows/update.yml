@@ -2,7 +2,9 @@ name: Update AUR course explorer
 on:
   workflow_dispatch:
   schedule:
-    - cron: '7,22,37,52 * * * *'
+    - cron: '17 5 * * *'
+    - cron: '43 11 * * *'
+    - cron: '23 17 * * *'
 permissions:
   contents: read
   pages: write
