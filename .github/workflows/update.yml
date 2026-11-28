@@ -35,7 +35,7 @@ jobs:
           cp published/summer_course_directory.html site/index.html
           cp published/summer_courses.csv published/summer_courses.json site/
           cp embed.js embed.css site/
-          printf '{"updated":"%s"}\n' "$(date -u +%F)" > site/embed-meta.json
+          printf '{"updated":"%s"}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > site/embed-meta.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
