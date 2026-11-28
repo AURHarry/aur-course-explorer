@@ -33,7 +33,24 @@
       session.value=defaults[0]; area.value=defaults[1];
       const reset=el('button','Clear filters'); reset.type='button'; filters.append(reset);
       const results=el('div'); wrap.append(results);
-      const footer=el('p',`Source: MyAUR course schedules. ${meta?.updated ? 'Data refreshed '+meta.updated+'. ' : ''}Course offerings may change.`,'footer'); wrap.append(footer);
+      const updated = meta?.updated
+  ? new Date(meta.updated).toLocaleString('en-US', {
+      timeZone: 'Europe/Rome',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+      timeZoneName: 'short'
+    })
+  : '';
+
+const footer = el('p',
+  `Course information last synchronized with Jenzabar: ${updated || 'Unavailable'}. All course offerings are subject to change.`,
+  'footer'
+);
+wrap.append(footer);
       function render(){
         const term=q.value.trim().toLowerCase();
         const found=rows.filter(r=>(!term||Object.values(r).join(' ').toLowerCase().includes(term))&&(!session.value||r.session===session.value)&&(!area.value||r.area===area.value)&&(!times.value||time(r)===times.value)&&(!levels.value||level(r)===levels.value));
