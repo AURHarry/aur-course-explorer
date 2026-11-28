@@ -1,0 +1,19 @@
+name: Scheduler diagnostic test
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '3,18,33,48 * * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Record scheduled execution
+        run: |
+          echo "Scheduler is working"
+          date -u
+          echo "Trigger: ${{ github.event_name }}"
